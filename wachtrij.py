@@ -8,8 +8,8 @@ STATUS_DICHTBIJ = 20
 IS_CLOSE = False
 WAS_DICHTBIJ = False
 TUSSEN_METINGEN = 0
-OMDRAAI_METINGEN = 8   # 8 x 60 ms = ca. 0,5 s tussen 50 en 150 cm = omgedraaid
-DEBUG = False          # zet op True om elke meting te printen
+OMDRAAI_METINGEN = 8   # 8 x 60 ms = 0,5 s tussen 50 en 150 cm = omgedraaid
+DEBUG = False        
 COUNT = 0
 GESLOTEN = False
 
@@ -61,7 +61,6 @@ def run():
 
     # Teldiagram: iemand telt pas als hij eerst dichtbij was (< 50 cm)
     # en daarna helemaal uit beeld is (> 150 cm of geen echo) = de rij in gelopen.
-    # Gaat hij van dichtbij terug naar 50-150 cm, dan is hij omgedraaid: telt niet.
     if IS_CLOSE:
         WAS_DICHTBIJ = True
         TUSSEN_METINGEN = 0
